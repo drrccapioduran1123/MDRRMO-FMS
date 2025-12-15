@@ -263,7 +263,7 @@ export default function Maps() {
             await import("@photo-sphere-viewer/core/index.css");
 
             viewerInstanceRef.current = new Viewer({
-              container: panoramaViewerRef.current,
+              container: panoramaViewerRef.current!,
               panorama: panoramaUrl,
               caption: selectedPanorama.name,
               loadingTxt: "Loading 360° panorama...",
@@ -281,7 +281,7 @@ export default function Maps() {
             await import("@photo-sphere-viewer/core/index.css");
 
             viewerInstanceRef.current = new CylindricalViewer({
-              container: panoramaViewerRef.current,
+              container: panoramaViewerRef.current!,
               panorama: panoramaUrl,
               caption: selectedPanorama.name,
               loadingTxt: "Loading cylindrical panorama...",
@@ -301,7 +301,7 @@ export default function Maps() {
             await import("@photo-sphere-viewer/core/index.css");
 
             viewerInstanceRef.current = new HorizontalViewer({
-              container: panoramaViewerRef.current,
+              container: panoramaViewerRef.current!,
               panorama: panoramaUrl,
               caption: selectedPanorama.name,
               loadingTxt: "Loading horizontal panorama...",
@@ -309,7 +309,6 @@ export default function Maps() {
               navbar: ["zoom", "fullscreen", "caption"],
               touchmoveTwoFingers: true,
               mousewheelCtrlKey: false,
-              latRange: [-Math.PI / 6, Math.PI / 6], // Limit vertical movement
             });
             setPanoramaViewerReady(true);
             break;
@@ -320,7 +319,7 @@ export default function Maps() {
             await import("@photo-sphere-viewer/core/index.css");
 
             viewerInstanceRef.current = new VerticalViewer({
-              container: panoramaViewerRef.current,
+              container: panoramaViewerRef.current!,
               panorama: panoramaUrl,
               caption: selectedPanorama.name,
               loadingTxt: "Loading vertical panorama...",
@@ -328,7 +327,6 @@ export default function Maps() {
               navbar: ["zoom", "fullscreen", "caption"],
               touchmoveTwoFingers: true,
               mousewheelCtrlKey: false,
-              longRange: [-Math.PI / 6, Math.PI / 6], // Limit horizontal movement
             });
             setPanoramaViewerReady(true);
             break;
@@ -702,7 +700,7 @@ export default function Maps() {
           </div>
 
           {/* Map Content */}
-          <div className="flex-1 relative">
+          <div className="flex-1 relative mt-20">
             {foldersLoading || panoramaLoading ? (
               <div className="absolute inset-0 flex items-center justify-center">
                 <LoadingSpinner message="Loading map data..." />
@@ -1062,7 +1060,7 @@ export default function Maps() {
                   <p className="text-sm" style={{ color: "rgba(227, 208, 149, 0.7)" }}>
                     {activeLayer?.type === "google-open"
                       ? "Select a map from the sidebar to view the interactive Google Map."
-                      : activeLayer?.type === "panorama"
+                      : (activeLayer?.type as any) === "panorama"
                         ? "Loading panoramic images from Google Drive folder..."
                         : "No files found in this map layer. Files from Google Drive will appear here when available."}
                   </p>
